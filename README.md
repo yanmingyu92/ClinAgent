@@ -65,16 +65,23 @@ pytest tests/ -v
 
 - Code: Apache-2.0
 
+## Preprint
+
+Jaime Yan. *ClinAgent: A Five-Layer Architecture for Autonomous Clinical Trial Statistical Programming.* medRxiv (2026).
+DOI: [10.64898/2026.01.09.26343542](https://doi.org/10.64898/2026.01.09.26343542)
+URL: https://www.medrxiv.org/content/10.64898/2026.01.09.26343542v1
+
 ## Citation
 
 If you use this work, please cite:
 
 ```bibtex
-@article{yu2026clinagent,
+@article{yan2026clinagent,
   title={ClinAgent: A Five-Layer Architecture for Autonomous Clinical Trial Statistical Programming},
-  author={Yu, Yanming},
-  journal={Biometrical Programming},
+  author={Yan, Jaime},
+  journal={medRxiv},
   year={2026},
-  note={Manuscript submitted for publication}
+  doi={10.64898/2026.01.09.26343542},
+  url={https://www.medrxiv.org/content/10.64898/2026.01.09.26343542v1}
 }
 ```
