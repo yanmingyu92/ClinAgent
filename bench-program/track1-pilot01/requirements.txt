@@ -1,0 +1,4 @@
+pyreadstat==1.2.7
+pandas==2.2.2
+pytest==8.3.2
+openpyxl==3.1.5

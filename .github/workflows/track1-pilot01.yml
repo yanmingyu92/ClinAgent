@@ -1,0 +1,54 @@
+name: Track 1 Pilot01 CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: bench-program/track1-pilot01/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: mcp-servers/rtf-comparator/package-lock.json
+
+      - name: Install Python deps
+        run: pip install -r bench-program/track1-pilot01/requirements.txt
+
+      - name: Build rtf-comparator
+        run: |
+          npm ci --prefix mcp-servers/rtf-comparator
+          npm run build --prefix mcp-servers/rtf-comparator
+
+      - name: Run R-tests
+        run: python -m pytest bench-program/track1-pilot01 -q
+
+      - name: Check tex primitive parity
+        run: python bench-program/track1-pilot01/scripts/check_tex_primitives.py
+
+      - name: Detect RESULTS.md drift
+        run: |
+          python bench-program/track1-pilot01/scripts/build_results_md.py
+          git diff --exit-code -- bench-program/track1-pilot01/RESULTS.md

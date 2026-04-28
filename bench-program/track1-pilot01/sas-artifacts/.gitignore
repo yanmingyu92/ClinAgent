@@ -1,0 +1,6 @@
+*.lst
+*.spk
+*.sas7bdat
+*.sas7bcat
+work/
+sas_check.txt

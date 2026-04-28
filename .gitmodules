@@ -1,0 +1,3 @@
+[submodule "bench-program/track1-pilot01/external/eSubmission-Benchmark"]
+	path = bench-program/track1-pilot01/external/eSubmission-Benchmark
+	url = https://github.com/yanmingyu92/eSubmission-Benchmark
